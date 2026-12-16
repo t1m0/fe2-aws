@@ -13,6 +13,7 @@ resource "aws_acm_certificate" "app" {
   tags = local.common_tags
 }
 
-resource "aws_acm_certificate_validation" "app" {
-  certificate_arn = aws_acm_certificate.app.arn
-}
+# No aws_acm_certificate_validation for this certificate: with EMAIL
+# validation it can only wait for someone to approve the mail, and the
+# certificate expired on 2026-12-06 without a renewal approval. Re-add it
+# when the certificate is reissued (see fixes.md #8).
